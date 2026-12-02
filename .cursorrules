@@ -1,0 +1,38 @@
+# StageLock — development rules
+
+These rules apply to every change in this workspace. They override feature ideas, templates, and “while we’re here” additions. They do not override the sandbox scaffold contract in AGENTS.md (port, startup.sh, TanStack entry files, branding injector, preview bridge).
+
+## Product bans
+
+- Never add user accounts, sign-in, auth routes, or database tables. Auth and the database stay OFF.
+- Never add ads, subscription prompts, paywalls, trials, or locked tunings. Every tuning and the chromatic mode are free.
+- Never add social feeds, song libraries, lessons, analytics, or telemetry.
+- Never upload, store, or transmit microphone audio. Pitch detection stays on device.
+- Never compress the cents display into a fake zero. ±3 cents is a green lock, not a lie. Show the real offset to 0.1 cent.
+- Never put anything between the player and the tuner on launch (no splash upsell, no newsletter, no intro carousel).
+
+## Audio and UI bar
+
+- Web Audio graph only. Disable echo cancellation, noise suppression, and auto gain when the browser allows; those warp guitar pitch.
+- Keep the analysis window short enough to feel immediate, and damp the needle with the exponential moving average in `src/lib/tuner/reading.ts`. Do not drive the needle from raw frames.
+- Do not connect the live mic to the speakers. A zero-gain node may keep the graph running; it must stay at 0.
+- Always provide a Stop (or equivalent) that stops tracks and closes the AudioContext.
+- If microphone permission is denied, missing, or blocked by an insecure context, say so in plain language and offer a retry. Never fail silently and never throw an uncaught error from `getUserMedia`.
+- Silence and unpitched noise return to an idle “play a string” state. Do not hunt random notes on the noise floor.
+- Dark, high-contrast stage UI. One amber for “not there yet,” one green for locked. No extra hues, no ad-hoc hex in JSX — tokens live in `src/styles.css`.
+- Mobile first (~390px), tap targets at least 44px, no horizontal overflow.
+
+## Session workflow
+
+- Build one phase from PLAN.md at a time.
+- After a phase is actually working, update ARCHITECTURE.md and CHANGELOG.md in the same change.
+- Then stop. Do not start the next phase until the user has tested and explicitly asked to continue.
+- Phase 2 is alternate tunings, reference tones, and a noise gate. Phase 3 is strobe, A4 calibration, and offline PWA.
+- Keep pitch math, YIN, and smoothing in `src/lib/tuner/` with no React imports, so the engine can move to another shell later.
+- Do not replace Vite, `vite.config.ts`, or the TanStack Start entry files with a Next.js app. Next-style portability means pure modules, not a second framework.
+
+## Verification
+
+- `npm run typecheck` and `npm run build` pass.
+- The dev server is up via `/workspace/startup.sh` (`npm run dev`, `0.0.0.0:8080`).
+- Browser smoke shows real UI on desktop and mobile, with no console errors.

@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0c0e;
+  --color-fg: #f4f6f4;
+  --color-muted: #a8b0a8;
+  --color-amber: #e8b423;
+  --color-lock: #3ddc84;
+  --color-surface: color-mix(in srgb, #f4f6f4 7%, #0a0c0e);
+  --color-line: color-mix(in srgb, #f4f6f4 16%, #0a0c0e);
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --text-note: clamp(4.25rem, 20vw, 6rem);
+  --text-note--line-height: 0.85;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-bg);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+}
+
+.stage-safe {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.meter-fill {
+  transition: width 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter-fill {
+    transition: none;
+  }
+}

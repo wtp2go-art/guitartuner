@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "StageLock",
+      "hasCanvas": false,
+      "bodyTextLen": 192,
+      "bodyTextHash": "1d6fc94bfa6dafe2a45de382efb2ffa224d83d9ac9c2e197b19dbc78ac53abb4",
+      "bodyTextPrefix": "TUNER STAGELOCK Idle Standard Chromatic – — Hz −50 0 +50 FLAT SH",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "StageLock",
+      "hasCanvas": false,
+      "bodyTextLen": 192,
+      "bodyTextHash": "1d6fc94bfa6dafe2a45de382efb2ffa224d83d9ac9c2e197b19dbc78ac53abb4",
+      "bodyTextPrefix": "TUNER STAGELOCK Idle Standard Chromatic – — Hz −50 0 +50 FLAT SH",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}
